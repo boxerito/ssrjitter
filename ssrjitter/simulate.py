@@ -44,8 +44,8 @@ def simulate_block(rng, K, sigma, ppc0=None, k=None, cv_amp=0.0, n_rep=1, n_nois
     """Simulate ``n_rep`` blocks of K epochs.
 
     sigma: jitter (rad); ppc0 or k: sets the noise (see module docstring); cv_amp: amplitude CV; n_noise_bins:
-    number of neighbouring bins with independent noise of the same power; drift_ppm: a frequency error that adds the
-    phase ramp 2π f ε t (t: centred epoch times in s, default consecutive epochs).
+    number of neighboring bins with independent noise of the same power; drift_ppm: a frequency error that adds the
+    phase ramp 2π f ε t (t: centered epoch times in s, default consecutive epochs).
 
     Returns a dict: z (n_rep, K), noise (n_noise_bins, n_rep, K) and N."""
     if (ppc0 is None) == (k is None):

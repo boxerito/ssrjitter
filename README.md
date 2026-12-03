@@ -6,15 +6,16 @@ The phase consistency of an SSR across epochs (PLV, or its unbiased squared vers
 additive noise, which blurs the phase of each epoch, and trial-to-trial phase jitter of the response itself.
 `ssrjitter` separates them from the complex Fourier coefficients of each epoch:
 
-- **The exact factorisation.** With Gaussian jitter of variance σ², PPC = exp(−σ²)·PLV_Rice(k)², where k = A²/N is the
+- **The exact factorization.** With Gaussian jitter of variance σ², PPC = exp(−σ²)·PLV_Rice(k)², where k = A²/N is the
   per-epoch power signal-to-noise ratio and PLV_Rice is the exact phase-locking of a Rice vector. θ = σ²/(−ln PPC) is
   the share of the phase inconsistency explained by jitter.
 - **Three estimators of σ:**
-  - **T**, from the tangential variance and a noise reference taken from neighbouring frequency bins. It is robust to
+  - **T**, from the tangential variance and a noise reference taken from neighboring frequency bins. It is robust to
     amplitude variability.
   - **D**, from the difference between tangential and radial variance. It needs no noise reference, but it is
     biased by amplitude variability.
-  - **L** = ln(var_t/var_r), with a calibrated null and contrast curves that translate a group L into σ.
+  - **L** = ln(var_t/var_r), with a calibrated null; a simulated L(σ) curve translates a group L into σ, and
+  contrast curves give the power to detect a given σ.
 - **A simulator** of blocks with jitter (several shapes), amplitude variability, noise and clock drift. It also gives
   contrast curves that show what a group or a single person would show for a given σ.
 - **Diagnostics of the noise reference:** circularity, and the axis of the anisotropy relative to the response.
@@ -33,7 +34,7 @@ examples) and `pip install .[test]` adds pytest.
 ## Input
 
 For each block, an array `z` of shape `(K,)` (or `(..., K)`) holds the complex Fourier coefficients at the stimulus
-frequency, one per epoch, in temporal order. A list `noise` holds the coefficients of neighbouring bins (e.g. f ± 1 Hz)
+frequency, one per epoch, in temporal order. A list `noise` holds the coefficients of neighboring bins (e.g. f ± 1 Hz)
 for the same epochs. With 1-s epochs, bin b is b Hz.
 
 Units:

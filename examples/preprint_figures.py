@@ -19,7 +19,7 @@ import ssrjitter as sj  # noqa: E402
 SEED = 20261130
 MM = 1 / 25.4
 WIDTH = {1: 88 * MM, 2: 180 * MM}                 # one and two columns (journal sizes, inches)
-# Okabe–Ito palette (colour-blind safe)
+# Okabe–Ito palette (color-blind safe)
 C = {"black": "#000000", "orange": "#E69F00", "sky": "#56B4E9", "green": "#009E73", "yellow": "#F0E442",
      "blue": "#0072B2", "vermillion": "#D55E00", "purple": "#CC79A7", "grey": "#7F7F7F", "light": "#BBBBBB"}
 GROUP = {"low SNR": C["vermillion"], "high SNR": C["blue"]}

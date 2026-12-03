@@ -1,4 +1,4 @@
-"""The Rice PLV, its inverse and the exact factorisation PPC = exp(−σ²)·PLV_Rice(k)², against simulation."""
+"""The Rice PLV, its inverse and the exact factorization PPC = exp(−σ²)·PLV_Rice(k)², against simulation."""
 
 import numpy as np
 import pytest

@@ -1,6 +1,6 @@
 """Phase-locking of a Rice vector and its inverse.
 
-A steady-state response measured in one epoch is modelled as Z = A·exp(i(φ0 + δ)) + ε, with ε circular complex Gaussian
+A steady-state response measured in one epoch is modeled as Z = A·exp(i(φ0 + δ)) + ε, with ε circular complex Gaussian
 noise of power N = E|ε|². The per-epoch power signal-to-noise ratio is k = A²/N (dimensionless).
 
 Without phase jitter (δ = 0), the phase of Z follows the phase distribution of a Rice vector, whose phase-locking value
@@ -9,7 +9,7 @@ is exactly
     PLV_Rice(k) = √(πk)/2 · exp(−k/2) · [I0(k/2) + I1(k/2)].
 
 With a Gaussian (wrapped normal) jitter of variance σ², independent of the noise, PLV = exp(−σ²/2)·PLV_Rice(k), so the
-pairwise phase consistency (PPC, an unbiased estimator of PLV²) factorises as PPC = exp(−σ²)·PLV_Rice(k)².
+pairwise phase consistency (PPC, an unbiased estimator of PLV²) factorizes as PPC = exp(−σ²)·PLV_Rice(k)².
 """
 
 import numpy as np

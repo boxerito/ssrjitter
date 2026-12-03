@@ -2,7 +2,7 @@
 
 Conventions: ``z`` is an array of shape (..., K) with the complex coefficient at the stimulus frequency bin for K
 epochs of one block, in temporal order; ``noise`` is a sequence of arrays of the same shape with the coefficients of
-neighbouring frequency bins (no response) for the same epochs. Coefficients may be in any unit (e.g. µV); the measures
+neighboring frequency bins (no response) for the same epochs. Coefficients may be in any unit (e.g. µV); the measures
 below are either dimensionless or in that unit squared.
 """
 
@@ -15,7 +15,7 @@ DRIFT_GRID_PPM = np.arange(-300.0, 300.0 + 1e-9, 2.0)
 
 
 def epoch_times(K, start=2.0, step=1.0):
-    """Centred times (s) of K consecutive epochs: start + step·j, minus their mean."""
+    """Centered times (s) of K consecutive epochs: start + step·j, minus their mean."""
     t = start + step * np.arange(K)
     return t - t.mean()
 
@@ -48,10 +48,10 @@ def rayleigh_p(z):
 
 
 def remove_drift(z, f, t=None, grid_ppm=DRIFT_GRID_PPM):
-    """Circular-linear regression of the phase on time: finds the frequency error ε (ppm) that maximises
+    """Circular-linear regression of the phase on time: finds the frequency error ε (ppm) that maximizes
     |Σ z·exp(−2πi f ε t)| on ``grid_ppm`` (parabolic refinement between grid points) and removes the ramp.
 
-    z: (..., K); f: stimulus frequency (Hz); t: centred epoch times (s), default ``epoch_times(K)``. The computation keeps
+    z: (..., K); f: stimulus frequency (Hz); t: centered epoch times (s), default ``epoch_times(K)``. The computation keeps
     the precision of z (complex64 or complex128). Returns (z without the ramp, ε in ppm)."""
     t = epoch_times(z.shape[-1]) if t is None else np.asarray(t, float)
     cdt = np.complex64 if np.asarray(z).dtype == np.complex64 else np.complex128     # keep the precision of the input
@@ -77,7 +77,7 @@ def moments(z, noise=None):
     """Moments of one block (or of arrays of blocks, last axis = epochs), as used by the T and D estimators.
 
     P = E|Z|²; C = (|ΣZ|² − Σ|Z|²)/(K(K − 1)) (unbiased |E Z|²); after rotating by the mean phase, VY and VX are the
-    sample variances (ddof = 1) of the tangential and radial components; N = mean power of the neighbouring bins
+    sample variances (ddof = 1) of the tangential and radial components; N = mean power of the neighboring bins
     (average over bins of E|ε|²), or nan if ``noise`` is None. All in the unit of z squared, computed in double
     precision whatever the precision of the input."""
     z = np.asarray(z, dtype=np.complex128)

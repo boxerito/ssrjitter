@@ -1,6 +1,6 @@
 """Diagnostics of the noise reference used by the T estimator.
 
-* Circularity (isotropy) of the noise in a neighbouring bin: |E ε²|/E|ε|² (after centring), compared with a null that
+* Circularity (isotropy) of the noise in a neighboring bin: |E ε²|/E|ε|² (after centering), compared with a null that
   keeps the real magnitude of every epoch and draws the phase at random (so heavy tails do not count as anisotropy).
 * The axis of the anisotropy relative to the response: 2Δ = arg(pseudo-covariance of the noise) − 2·arg(mean response),
   one angle per block; a Rayleigh test across persons checks that the axis is random with respect to the response. If
@@ -21,7 +21,7 @@ def circularity(z):
 
 
 def circularity_null_p95(z, rng, n_null=2000):
-    """95th percentile of the circularity of z (K,) under the phase null (real magnitudes, random phases, re-centred).
+    """95th percentile of the circularity of z (K,) under the phase null (real magnitudes, random phases, re-centered).
     A block rejects circularity at 5 % if circularity(z) > this value."""
     K = z.shape[-1]
     w = np.abs(z)[None, :] * np.exp(1j * rng.uniform(0, 2 * np.pi, (n_null, K)))
@@ -29,7 +29,7 @@ def circularity_null_p95(z, rng, n_null=2000):
 
 
 def two_delta(z_resp, noise):
-    """2Δ (rad) of one block: arg(mean over bins of the centred pseudo-covariance of the noise) − 2·arg(mean response).
+    """2Δ (rad) of one block: arg(mean over bins of the centered pseudo-covariance of the noise) − 2·arg(mean response).
     z_resp: (K,) response coefficients (drift already removed); noise: sequence of (K,) arrays."""
     pc = np.mean([((v - v.mean()) ** 2).mean() for v in noise])
     return float(np.angle(pc) - 2 * np.angle(np.mean(z_resp)))

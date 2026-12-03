@@ -1,7 +1,7 @@
-"""Group estimators of the phase jitter σ and the factorisation θ.
+"""Group estimators of the phase jitter σ and the factorization θ.
 
 Model per epoch: Z = A·exp(i(φ0 + δ)) + ε, with δ ~ N(0, σ²) (wrapped), A random with E[A] = a and CV_A, and ε circular
-Gaussian noise of power N, estimated from the neighbouring frequency bins.
+Gaussian noise of power N, estimated from the neighboring frequency bins.
 
 * T (tangential variance): after rotating by the mean phase, Var(Y) = N/2 + E[A²]·(1 − exp(−2σ²))/2, with
   E[A²] = P − N, so σ²_T = −½·ln(1 − 2(Var(Y) − N/2)/(P − N)). Amplitude variability does not enter Var(Y).
@@ -36,7 +36,7 @@ def sigma2_T(P, C, VY, N=1.0):
 
 
 def group_T(P, C, VY, N, idx=None, scale=1.0):
-    """Group σ²_T with per-person normalisation by N. P, C, VY, N: arrays (n persons). ``idx`` (B, n) of bootstrap
+    """Group σ²_T with per-person normalization by N. P, C, VY, N: arrays (n persons). ``idx`` (B, n) of bootstrap
     indices gives B resampled values; ``scale`` multiplies N (e.g. a correction of a distant noise reference; a scalar
     or, with idx, an array (B,)). Returns the dict of ``sigma2_T`` for the point estimate (idx None) or for each row."""
     m = {k: np.asarray(v, float) / np.asarray(N, float) for k, v in (("P", P), ("C", C), ("VY", VY))}
@@ -47,7 +47,7 @@ def group_T(P, C, VY, N, idx=None, scale=1.0):
 
 
 def sigma2_D(VY, VX, C, N=None):
-    """Group σ²_D = −ln(1 − mean(VY − VX)/mean(C)) over the last axis (persons). With N, the moments are normalised by
+    """Group σ²_D = −ln(1 − mean(VY − VX)/mean(C)) over the last axis (persons). With N, the moments are normalized by
     each person's N first (as in the original group estimator). nan where the argument is not positive."""
     VY, VX, C = (np.asarray(v, float) for v in (VY, VX, C))
     if N is not None:
@@ -64,14 +64,14 @@ def theta(sigma2, ppc):
 
 
 def factorize(ppc, sigma2):
-    """Factorisation of a PPC with jitter σ²: returns (k, θ), with k the power SNR such that
+    """Factorization of a PPC with jitter σ²: returns (k, θ), with k the power SNR such that
     PLV_Rice(k)²·exp(−σ²) = PPC."""
     return k_from_ppc(ppc, sigma2), theta(sigma2, ppc)
 
 
 def bootstrap_ci(stat, n, B=2000, rng=None, idx=None, level=95.0):
     """Percentile bootstrap interval of ``stat(idx_row)`` over persons. Either pass ``idx`` (B, n) or a Generator
-    ``rng`` (draws idx = rng.integers(0, n, (B, n))). ``stat`` may also be vectorised (accept the whole (B, n) array
+    ``rng`` (draws idx = rng.integers(0, n, (B, n))). ``stat`` may also be vectorized (accept the whole (B, n) array
     and return B values). Returns (low, high, values)."""
     if idx is None:
         idx = rng.integers(0, n, (B, n))
