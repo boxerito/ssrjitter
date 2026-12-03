@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+type: software
+title: "ssrjitter: phase jitter in steady-state responses"
+version: 0.1.0
+license: BSD-3-Clause
+repository-code: "https://github.com/boxerito/ssrjitter"
+authors:
+  - family-names: "Fernández Guerrero"
+    given-names: "Antonio"
+    orcid: "https://orcid.org/0009-0004-2108-540X"
+    affiliation: "Universidad de Málaga, Facultad de Psicología y Logopedia"
