@@ -1,5 +1,7 @@
 # ssrjitter
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24782285.svg)](https://doi.org/10.5281/zenodo.24782285)
+
 Phase jitter in steady-state responses (SSR), such as the 40 Hz auditory steady-state response.
 
 The phase consistency of an SSR across epochs (PLV, or its unbiased squared version, the PPC) mixes two things:
@@ -72,7 +74,7 @@ pytest
 ## How to cite
 
 Fernández Guerrero, A. (2026). *ssrjitter: phase jitter in steady-state responses* (version 0.1.0) [Computer software].
-DOI: *to be added (Zenodo)*.
+https://doi.org/10.5281/zenodo.24782285 (concept DOI, all versions).
 
 The citation metadata is in `CITATION.cff`. A preprint describing the method is in preparation.
 
