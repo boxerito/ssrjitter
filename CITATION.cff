@@ -2,7 +2,7 @@ cff-version: 1.2.0
 message: "If you use this software, please cite it as below."
 type: software
 title: "ssrjitter: phase jitter in steady-state responses"
-version: 0.1.0
+version: 0.1.1
 doi: 10.5281/zenodo.24782285
 license: BSD-3-Clause
 repository-code: "https://github.com/boxerito/ssrjitter"

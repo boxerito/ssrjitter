@@ -63,7 +63,16 @@ print(np.sqrt(s2T), np.sqrt(s2D))             # ≈ 0.5
 lo, hi, _ = sj.bootstrap_ci(lambda i: sj.group_T(P, C, VY, N, idx=i)["s2T"], n=60, B=2000, rng=rng)
 ```
 
-`examples/preprint_figures.py` generates the simulation figures of the preprint (simulated data only).
+## Reproducing the preprint simulations
+
+Each example uses only the package and simulated data, and prints its table with the seed and size stated in its docstring:
+
+| Example | Generates |
+|---|---|
+| `examples/rice_table.py` | Table 1: PLV of a Rice vector (Monte Carlo, exact, three-term expansion, 1 − 1/(4k), exp(−1/(4k))) |
+| `examples/compare_methods.py` | Table 2: comparison with phase-locking inversions (ignore noise, ratio, Gaussian, exact Rice) and T and D |
+| `examples/lapse_mixture.py` | Table S1, row "Lapses (mixture)": σ²_circ, T and D with a fraction p of random-phase epochs |
+| `examples/preprint_figures.py` | The simulation figures (needs matplotlib: `pip install .[figures]`) |
 
 ## Tests
 
@@ -73,7 +82,7 @@ pytest
 
 ## How to cite
 
-Fernández Guerrero, A. (2026). *ssrjitter: phase jitter in steady-state responses* (version 0.1.0) [Computer software].
+Fernández Guerrero, A. (2026). *ssrjitter: phase jitter in steady-state responses* (version 0.1.1) [Computer software].
 https://doi.org/10.5281/zenodo.24782285 (concept DOI, all versions).
 
 The citation metadata is in `CITATION.cff`. A preprint describing the method is in preparation.

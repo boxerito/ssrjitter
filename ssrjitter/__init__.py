@@ -13,7 +13,7 @@ from .measures import L_stat, epoch_times, hotelling_p, moments, ppc, rayleigh_p
 from .rice import k_from_ppc, noise_power, plv_rice, ppc_rice
 from .simulate import complex_noise, jitter, simulate_block
 
-__version__ = "0.1.0"
+__version__ = "0.1.1"
 
 __all__ = [
     "LCalibration", "calibrate_L", "Z95", "L_curve", "L_expected", "contrast_curve", "sigma2_from_L", "sigma_from_L",

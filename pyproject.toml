@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "ssrjitter"
-version = "0.1.0"
+version = "0.1.1"
 description = "Phase jitter in steady-state responses: separating additive noise from trial-to-trial phase jitter"
 readme = "README.md"
 license = "BSD-3-Clause"
